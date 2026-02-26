@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sky-light: #E0F2FE;
+            --sky-soft: #BAE6FD;
+            --sky-medium: #7DD3FC;
+            --sky-deep: #0EA5E9;
+            --navy-soft: #1E3A8A;
+            --navy-light: #3B82F6;
+            --cloud-white: #F0F9FF;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sky-light);
+            color: var(--navy-soft);
+            overflow-x: hidden;
+        }
+
+        .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--sky-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--sky-medium);
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        @keyframes drift {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0px); }
+        }
+        .drift-anim { animation: drift 8s ease-in-out infinite; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+        .heart-beat { animation: heartBeat 2s ease-in-out infinite; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(125, 211, 252, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(125, 211, 252, 0.8); }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(14, 165, 233, 0.1);
+        }
+
+        .glass-card-dark {
+            background: rgba(30, 58, 138, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(125, 211, 252, 0.3);
+        }
+
+        /* Photo Gallery */
+        .gallery-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Polaroid Effect */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        /* Text Selection */
+        ::selection {
+            background: var(--sky-medium);
+            color: var(--navy-soft);
+        }
+
+        /* Floating Hearts Background */
+        .floating-heart {
+            position: fixed;
+            opacity: 0.08;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+            color: var(--sky-deep);
+        }
+
+        /* Cloud decorations */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.6;
+        }
+        .cloud::before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        /* Poetry Text */
+        .poetry-text {
+            letter-spacing: 0.02em;
+            line-height: 2;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--navy-soft), var(--sky-deep));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Modal */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Soft button glow */
+        .btn-glow {
+            animation: pulse-glow 3s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Floating Background Hearts -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <i class="fas fa-heart floating-heart text-4xl text-rose-300 top-20 left-10" style="animation-delay: 0s;"></i>
+        <i class="fas fa-heart floating-heart text-2xl text-rose-200 top-40 right-20" style="animation-delay: 2s;"></i>
+        <i class="fas fa-heart floating-heart text-3xl text-rose-300 bottom-40 left-1/4" style="animation-delay: 4s;"></i>
+        <i class="fas fa-heart floating-heart text-2xl text-rose-200 top-1/3 right-1/3" style="animation-delay: 1s;"></i>
+        <i class="fas fa-heart floating-heart text-4xl text-rose-300 bottom-20 right-10" style="animation-delay: 3s;"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold serif-font text-rose-600 tracking-wider">
+                    <i class="fas fa-infinity mr-2"></i>Us
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase">
+                    <a href="#letter" class="hover:text-rose-600 transition">The Letter</a>
+                    <a href="#prayer" class="hover:text-rose-600 transition">The Prayer</a>
+                    <a href="#gallery" class="hover:text-rose-600 transition">Memories</a>
+                    <a href="#you-are" class="hover:text-rose-600 transition">You Are</a>
+                </div>
+                <button onclick="Nial_Horan_-_This_Town_(mp3.pm).mp3()" class="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center hover:bg-white transition shadow-sm">
+                    <i class="fas fa-music text-rose-600" id="musicIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-orange-100/50 via-rose-100/30 to-amber-100/50"></div>
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl float-anim"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-200/30 rounded-full blur-3xl float-anim" style="animation-delay: 3s;"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="mb-8 inline-block">
+                <span class="text-sm tracking-[0.3em] uppercase text-rose-600 font-medium mb-4 block fade-in-up" style="animation-delay: 0.2s;">For My Beloved</span>
+                <h1 class="text-6xl md:text-8xl font-bold serif-font text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-amber-700 mb-6 fade-in-up" style="animation-delay: 0.4s;">
+                    Happy Birthday Sahil
+                </h1>
+                <div class="w-24 h-1 bg-gradient-to-r from-rose-400 to-amber-400 mx-auto rounded-full mb-8 fade-in-up" style="animation-delay: 0.6s;"></div>
+            </div>
+            `
+            <p class="text-xl md:text-2xl text-warm-brown/80 font-light italic serif-font mb-12 fade-in-up" style="animation-delay: 0.8s;">
+                "When the one you prayed for became the one you prayed with."
+            </p>
+
+            <button onclick="scrollToLetter()" class="group relative px-8 py-4 bg-white/60 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl transition-all duration-300 fade-in-up" style="animation-delay: 1s;">
+                <span class="relative z-10 text-rose-700 font-medium tracking-wider flex items-center gap-2">
+                    Open Your Letter <i class="fas fa-envelope-open-text group-hover:rotate-12 transition-transform"></i>
+                </span>
+                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-rose-200 to-amber-200 opacity-0 group-hover:opacity-50 transition-opacity"></div>
+            </button>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-rose-400 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- The Letter Section -->
+    <section id="letter" class="py-24 px-6 relative">
+        <div class="max-w-3xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 md:p-16 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-rose-100 rounded-full blur-3xl -mr-16 -mt-16 opacity-50"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-amber-100 rounded-full blur-3xl -ml-16 -mb-16 opacity-50"></div>
+                
+                <div class="relative z-10">
+                    <div class="text-center mb-12">
+                        <i class="fas fa-feather-alt text-4xl text-rose-400 mb-4 heart-beat"></i>
+                        <h2 class="text-3xl md:text-4xl font-bold serif-font text-rose-800 mb-2">My Love,</h2>
+                    </div>
+
+                    <div class="prose prose-lg max-w-none poetry-text text-warm-brown/90 serif-font text-lg md:text-xl leading-relaxed space-y-6">
+                        <p class="first-letter:text-5xl first-letter:font-bold first-letter:text-rose-600 first-letter:float-left first-letter:mr-3 first-letter:mt-[-6px]">
+                            Sometimes I look at you and realise how grateful I am that life brought you to me. Not for the highlights, but for the quiet, everyday moments that truly matter.
+                        </p>
+                        
+                        <p>
+                            Thank you for being the place my heart feels safest. For listening when I talk too much and staying when I say too little. For understanding me even when I don't fully understand myself. You make ordinary days feel lighter just by being in them. You turn silence into comfort. You make love feel steady, patient and kind.
+                        </p>
+
+                        <p>
+                            I love the way you show up.. not perfectly, but sincerely. I love how you listen, how you try, how you care. I love that with you, I don't have to perform or pretend. I can just be myself.
+                        </p>
+
+                        <p class="bg-white/40 p-6 rounded-2xl border-l-4 border-rose-400 italic">
+                            If I ever forget to say it, please know this: you matter to me more than words can explain. Loving you is a choice I make gladly, again and again. And if anything in this life feels right, it has always been you.
+                        </p>
+
+                        <div class="text-right mt-8">
+                            <p class="font-bold text-rose-700 text-2xl">Always yours.</p>
+                            <p class="text-sm mt-2 text-rose-500/70">Forever & Always</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-24 px-6 bg-gradient-to-b from-transparent via-rose-50/30 to-transparent">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-rose-600 tracking-widest uppercase text-sm font-medium">Our Memories</span>
+                <h2 class="text-4xl md:text-5xl font-bold serif-font text-rose-800 mt-2">Captured Moments</h2>
+                <div class="w-16 h-1 bg-rose-300 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Masonry Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Photo 1 -->
+                <div class="gallery-item polaroid rotate-2" onclick="openModal(this)">
+                    <div class="aspect-[3/4] overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.35.13 PM.jpeg" alt="Memory 1" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600 font-handwriting">Us</p>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="gallery-item polaroid -rotate-1 mt-8" onclick="openModal(this)">
+                    <div class="aspect-square overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.36.00 PM.jpeg" alt="Memory 2" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Laughter</p>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="gallery-item polaroid rotate-1" onclick="openModal(this)">
+                    <div class="aspect-[4/5] overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.35.53 PM.jpeg" alt="Memory 3" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Adventure</p>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="gallery-item polaroid -rotate-2 mt-12" onclick="openModal(this)">
+                    <div class="aspect-[3/4] overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.35.55 PM.jpeg" alt="Memory 4" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Home</p>
+                </div>
+
+                <!-- Photo 5 -->
+                <div class="gallery-item polaroid rotate-3 mt-4" onclick="openModal(this)">
+                    <div class="aspect-square overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.35.07 PM.jpeg" alt="Memory 5" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Peace</p>
+                </div>
+
+                <!-- Photo 6 -->
+                <div class="gallery-item polaroid -rotate-1" onclick="openModal(this)">
+                    <div class="aspect-[4/5] overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.36.04 PM.jpeg" alt="Memory 6" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Joy</p>
+                </div>
+
+                <!-- Photo 7 -->
+                <div class="gallery-item polaroid rotate-2 mt-8" onclick="openModal(this)">
+                    <div class="aspect-[3/4] overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.36.02 PM.jpeg" alt="Memory 7" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Forever</p>
+                </div>
+
+                <!-- Photo 8 -->
+                <div class="gallery-item polaroid -rotate-3" onclick="openModal(this)">
+                    <div class="aspect-square overflow-hidden bg-rose-100 rounded-sm">
+                        <img src="WhatsApp Image 2026-02-26 at 1.36.03 PM.jpeg" alt="Memory 8" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-center mt-3 text-sm text-gray-600">Love</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-rose-600/70 italic serif-font text-lg">"Every picture tells a story of us"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- "You Are" Section -->
+    <section id="you-are" class="py-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-rose-100/20 via-transparent to-amber-100/20"></div>
+        
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-bold serif-font gradient-text mb-4">Happy Birthday Sahil</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-rose-400 to-amber-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- Cards -->
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-heart text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Boyfriend</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-user-friends text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Best Friend</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-male text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Man</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-soul text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Soul</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-heart text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Heart</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-dove text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Peace</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-shield-alt text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Safe-Place</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-home text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Home</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-infinity text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Future</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-star text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Everything</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-ring text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Forever</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-lightbulb text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Reasons</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-smile text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Happiness</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-couch text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Comfort</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-laugh-beam text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Laughter</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-sun text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Light in the Dark</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-fist-raised text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Strength</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-cloud text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Dream Come True</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-user-circle text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Favourite Human</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:translate-y-4">
+                    <i class="fas fa-magic text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My Destiny</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group">
+                    <i class="fas fa-gem text-3xl text-rose-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-bold text-rose-800 serif-font text-lg">My One and Only</h3>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300 group md:col-span-3 md:max-w-md md:mx-auto bg-gradient-to-r from-rose-200/50 to-amber-200/50">
+                    <i class="fas fa-heart text-4xl text-rose-600 mb-3 heart-beat"></i>
+                    <h3 class="font-bold text-rose-900 serif-font text-2xl">My Always</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prayer Quote Section -->
+    <section id="prayer" class="py-24 px-6 bg-gradient-to-r from-rose-100/30 via-amber-100/30 to-rose-100/30">
+        <div class="max-w-3xl mx-auto text-center">
+            <i class="fas fa-praying-hands text-5xl text-rose-400 mb-8 float-anim"></i>
+            <blockquote class="text-2xl md:text-4xl font-bold serif-font text-rose-800 leading-relaxed italic">
+                "When the one you prayed for<br>became the one you<br>prayed with."
+            </blockquote>
+            <div class="mt-8 w-16 h-1 bg-rose-300 mx-auto rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 text-center bg-gradient-to-t from-rose-100/50 to-transparent">
+        <div class="max-w-2xl mx-auto">
+            <i class="fas fa-heart text-rose-400 text-3xl mb-4 heart-beat"></i>
+            <p class="serif-font text-xl text-rose-800 mb-2">I love you more than words can say</p>
+            <p class="text-rose-600/60 text-sm">Happy Birthday, My Everything</p>
+            <div class="mt-8 flex justify-center gap-4">
+                <span class="w-2 h-2 bg-rose-300 rounded-full"></span>
+                <span class="w-2 h-2 bg-rose-400 rounded-full"></span>
+                <span class="w-2 h-2 bg-rose-500 rounded-full"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="closeModal()">
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute -top-12 right-0 text-white hover:text-rose-300 transition text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="Enlarged memory" class="w-full h-auto max-h-[80vh] object-contain rounded-lg shadow-2xl">
+            <p id="modalCaption" class="text-center text-white mt-4 text-lg font-light"></p>
+        </div>
+    </div>
+
+    <!-- Background Music (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Smooth scroll to letter
+        function scrollToLetter() {
+            document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/80', 'backdrop-blur-md', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/80', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all gallery items and cards
+        document.querySelectorAll('.gallery-item, .glass-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+
+        // Modal functions
+        function openModal(element) {
+            const img = element.querySelector('img');
+            const caption = element.querySelector('p').textContent;
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            modalImg.src = img.src;
+            modalCaption.textContent = caption;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Music toggle
+        let isPlaying = false;
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const icon = document.getElementById('musicIcon');
+            
+            if (isPlaying) {
+                music.pause();
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-music');
+                icon.classList.remove('text-rose-800');
+                icon.classList.add('text-rose-600');
+            } else {
+                music.play().catch(e => console.log("Audio play failed:", e));
+                icon.classList.remove('fa-music');
+                icon.classList.add('fa-pause');
+                icon.classList.remove('text-rose-600');
+                icon.classList.add('text-rose-800');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Add floating hearts on click
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('a')) return;
+            
+            const heart = document.createElement('i');
+            heart.className = 'fas fa-heart fixed text-rose-400 pointer-events-none z-50';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animation = 'float 2s ease-out forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2000);
+        });
+
+        // Parallax effect for floating hearts
+        document.addEventListener('mousemove', (e) => {
+            const hearts = document.querySelectorAll('.floating-heart');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            hearts.forEach((heart, index) => {
+                const speed = (index + 1) * 10;
+                heart.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
